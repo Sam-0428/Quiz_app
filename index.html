@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZZY — Test Your Brain</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,500;0,700;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="screen-start">
+    <div class="logo">QUIZZY</div>
+    <p class="tagline">General Knowledge · 10 Questions</p>
+
+    <div class="card">
+      <div class="start-stats">
+        <div class="stat-box">
+          <div class="num">10</div>
+          <div class="lbl">Questions</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">20s</div>
+          <div class="lbl">Per Q</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">4</div>
+          <div class="lbl">Options</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">START QUIZ</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screen-quiz">
+    <div class="logo" style="font-size:42px; margin-bottom:20px;">QUIZZY</div>
+    <div class="card">
+      <span class="question-number-bg" id="q-num-bg">1</span>
+
+      <div class="quiz-meta">
+        <div class="q-counter">Q <span id="q-current">1</span> / 10</div>
+        <div class="timer-wrap">
+          <div class="timer-dot" id="timer-dot"></div>
+          <div class="timer-text" id="timer-text">20s</div>
+        </div>
+        <div class="score-badge">Score: <span id="live-score">0</span></div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+
+      <div class="question-text" id="question-text">Loading...</div>
+
+      <div class="options" id="options-container"></div>
+
+      <div class="feedback" id="feedback">
+        <span id="feedback-icon">✓</span>
+        <span id="feedback-text">Correct!</span>
+      </div>
+
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">NEXT QUESTION →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="screen-result">
+    <div class="logo" style="font-size:42px; margin-bottom:20px;">QUIZZY</div>
+    <div class="card">
+      <div class="result-ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52"
+            stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+        </svg>
+        <div class="result-center">
+          <div class="result-pct" id="result-pct">0%</div>
+          <div class="result-label">Score</div>
+        </div>
+      </div>
+
+      <div class="result-title" id="result-title">WELL DONE!</div>
+      <div class="result-sub" id="result-sub">You answered 7 out of 10 correctly.</div>
+
+      <div class="result-breakdown">
+        <div class="breakdown-item">
+          <div class="val green" id="r-correct">0</div>
+          <div class="key">Correct</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="val red" id="r-wrong">0</div>
+          <div class="key">Wrong</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="val yellow" id="r-pct">0%</div>
+          <div class="key">Score</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="restartQuiz()">PLAY AGAIN</button>
+      <button class="btn-secondary" onclick="showStart()">← BACK TO HOME</button>
+    </div>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
